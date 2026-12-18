@@ -15,5 +15,11 @@ app.use(express.urlencoded({limit : "16kb"}));
 app.use(cookieParser());
 app.use("/api/v1/users" , userRouter);
 app.use("/api/v1/groups" , groupRouter);
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Expense Splitter API is running",
+  });
+});
 
 export default app;
